@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Rewards App</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body{background:#0f172a;color:#fff;font-family:Arial;text-align:center}
+    .box{background:#1e293b;margin:15px;padding:20px;border-radius:10px}
+    button{padding:12px 20px;font-size:16px;border:none;border-radius:6px}
+  </style>
+</head>
+<body>
+
+<h2>Rewards App (Demo)</h2>
+
+<div class="box">
+  Coins: <b id="coins">0</b><br>
+  Level: <b id="level">1</b>
+</div>
+
+<div class="box">
+  <button onclick="earn()">Complete Task</button><br><br>
+  <button onclick="daily()">Daily Reward</button>
+</div>
+
+<script>
+let coins = Number(localStorage.getItem("coins")) || 0;
+let last = Number(localStorage.getItem("last")) || 0;
+
+function level(c){
+  if(c>=200) return 5;
+  if(c>=100) return 4;
+  if(c>=50) return 3;
+  if(c>=20) return 2;
+  return 1;
+}
+
+function update(){
+  coinsBox.innerText = coins;
+  levelBox.innerText = level(coins);
+}
+
+function earn(){
+  coins += 10;
+  save();
+}
+
+function daily(){
+  let now = Date.now();
+  if(now - last >= 86400000){
+    coins += 20;
+    last = now;
+    alert("Daily reward claimed!");
+    save();
+  } else {
+    alert("Come back after 24 hours");
+  }
+}
+
+function save(){
+  localStorage.setItem("coins", coins);
+  localStorage.setItem("last", last);
+  update();
+}
+
+const coinsBox = document.getElementById("coins");
+const levelBox = document.getElementById("level");
+update();
+</script>
+
+</body>
+</html>
